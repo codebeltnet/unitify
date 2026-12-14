@@ -7,6 +7,10 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 9.0.0 was migrated from previous versions of [Cuemon.Core](https://github.com/gimlichael/Cuemon/commit/83e0c7af2cdaa07351e878fa7276558838f2e7e6).
 
+## [11.0.1] - 2026-12-14
+
+This is a service update that focuses on package dependencies.
+
 ## [11.0.0] - 2026-11-12
 
 This is a major release that adds .NET 11 support and removes .NET 9 support while retaining .NET 10. It also updates dependencies, test infrastructure, release automation, and documentation hosting.
