@@ -9,7 +9,28 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 
 ## [11.0.1] - 2026-12-14
 
-This is a service update that focuses on package dependencies.
+This is a service update that focuses on package dependencies. It also repairs a DocFX API example, adds runnable run actions, migrates the documentation image build to the shared framework-view builder, and adopts the shared verification, release, and assurance workflows.
+
+### Added
+
+- Runnable `csrun` run actions for all API examples through `.docfx/BuildRunActions.ps1`, `.docfx/TestRunActions.ps1`, `.docfx/run-actions.manifest.json`, `.docfx/run-actions.settings.json`, and the `.docfx/templates/modern/public` template layer,
+- Local DocFX framework-view image and browser regression checks in `.docfx/TestDocfxImage.ps1`,
+- Shared GitHub Actions workflows for verification (`verify.yml`), pull requests (`pr.yml`), prereleases (`prerelease.yml`), releases (`release.yml`), deployment (`deploy.yml`), and post-release assurance (`assurance.yml`), plus DocFX completion helper scripts in `.github/scripts`.
+
+### Changed
+
+- Migrated `.docfx/BuildDocfxImage.ps1` and `.docfx/docfx.json` to the shared multi-TFM framework-view `codebeltnet/docfx:2` builder and ignored generated `/.docfx/run-actions/` output,
+- Updated `service-update.yml`, `trigger-downstream.yml`, and `scorecard.yml` to the shared versions with `ubuntu-26.04` runners, `kebab-case` dispatch inputs with legacy key fallback, and pre-dispatch assurance checks,
+- Updated `.github/CONTRIBUTING.md`, `AGENTS.md`, and `README.md` for the split workflows, the framework-view DocFX build, and the `pr.yml` status badge.
+
+### Removed
+
+- The legacy `.github/workflows/ci-pipeline.yml` workflow,
+- `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf`, which the shared framework-view builder replaces.
+
+### Fixed
+
+- The `PrefixUnitExtensions` API example threw an `ArgumentException` when calling `ToDataPrefixTable()` on a non-data unit and misdescribed the values it printed.
 
 ## [11.0.0] - 2026-11-12
 
