@@ -221,7 +221,7 @@
         "mode": "console",
         "framework": "net10.0",
         "dependsOn": [
-          "Codebelt.Unitify@11.0.0"
+          "Codebelt.Unitify@11.0.1"
         ]
       }
     }
