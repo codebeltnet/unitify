@@ -304,6 +304,7 @@ This is a service update that primarily focuses on package dependencies and mino
 - ByteUnit class in the Codebelt.Unitify namespace to have 0 duplicated blocks of lines of code
 - UnitPrefixFormatter class in the Codebelt.Unitify namespace to be compliant with https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1822
 
+[11.0.1]: https://github.com/codebeltnet/unitify/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/codebeltnet/unitify/compare/v10.0.13...v11.0.0
 [10.0.13]: https://github.com/codebeltnet/unitify/compare/v10.0.12...v10.0.13
 [10.0.12]: https://github.com/codebeltnet/unitify/compare/v10.0.11...v10.0.12
