@@ -1,0 +1,229 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Unitify.BaseUnit",
+      "exampleId": "Codebelt.Unitify.BaseUnit#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "BAC1549050AA763247361CB7FCDF27A675B5B3BD733DE36E2BFCCD0DCF657435",
+      "whitespaceSha256": "7D435A83AC939B9A26E99234717CBB7DC9A4629E42FEAE6083BA2F9E320823BD",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.BinaryPrefix",
+      "exampleId": "Codebelt.Unitify.BinaryPrefix#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "5DF3281579CAE539B2FAFB08EC091EED12CB1A72E5EF62268D2E92484A9F4444",
+      "whitespaceSha256": "FF51DBF97E0709A8CA14CFDEBB381A50116081B28EECBBE8EBD304BF9D6E1BF1",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.DataPrefixTable",
+      "exampleId": "Codebelt.Unitify.DataPrefixTable#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "907A1DBB9B325AF29A5C543891AAA99D7EA832FFB9E464B10A1D686812CBDA75",
+      "whitespaceSha256": "6C36C1E0734444149412A90EA16AFB9868320E9E7390F8E77B9A34D0C5BFB93C",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.DecimalPrefix",
+      "exampleId": "Codebelt.Unitify.DecimalPrefix#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "2862F5F7A2BF672BEAF49A6199507471AB5552CF580756B53FF72FAC057663F6",
+      "whitespaceSha256": "D1DD48E45A1857F9C843CD50CA6E294A643C8CC60D1F7733A3735A095D607FFB",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.MetricPrefixTable",
+      "exampleId": "Codebelt.Unitify.MetricPrefixTable#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "2B05E70D478597E80FFAF094CA7464F110FC5A923D960B37C9B4C313F09A78EF",
+      "whitespaceSha256": "2C718477A3D1DC8349577D8313296A88CE7358AE4159F0697A5E99D316790180",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.NamingStyle",
+      "exampleId": "Codebelt.Unitify.NamingStyle#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "0A3D2E4CE9CD4BB7EC47AB7E97EE8F736E0D6746A34B22E28B7F60D117DCEC09",
+      "whitespaceSha256": "1F04C6C8C8543092520E29B6F5D26D0400915BB7FEBDD9FAC2BAB9032F57503F",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixExtensions",
+      "exampleId": "Codebelt.Unitify.PrefixExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "7F2D6B20153657CD2B78505642291A72B28998C45C9D3C79FA1B4FC6EF119640",
+      "whitespaceSha256": "5B368B056EEF8E8EDB556B80D65717CCC04814133F8418D734CA294BBE566CF3",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixStyle",
+      "exampleId": "Codebelt.Unitify.PrefixStyle#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "B1AA6DAB95E21A65BB97FF7B8AD09081D54E4CEBE64AF712B69E03FF39D59EBD",
+      "whitespaceSha256": "A3D485590301EEA740C9E9C9ACE1606C125994D64195725B2B989AFE3AAD5FC1",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixTableExtensions",
+      "exampleId": "Codebelt.Unitify.PrefixTableExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F1FAB9486391BB5A96442C91C26E21E5B40A2AD3BBC48942BBAFBC689C62E87C",
+      "whitespaceSha256": "AD7F61DEC674CD36C3CAE437538A0DF12574E699DFF71B4EA8099A34581E6FAF",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixUnit",
+      "exampleId": "Codebelt.Unitify.PrefixUnit#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "0B25E2C87D2D4E2DA1638A5408194FF1BAF7F034546785B1E1C92320DDE18CC2",
+      "whitespaceSha256": "60E155EEA6659F5328CBAE951BC7B386D3707C181319D87B7D10D2B3E52DAD2B",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixUnitFormatter",
+      "exampleId": "Codebelt.Unitify.PrefixUnitFormatter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "91FDE35CCB4C755AEAD974DF56D749BC712DD584EA7B6427F7FA59A14321D300",
+      "whitespaceSha256": "74FAE130679044C5BCC51FF6C24645D27C8A0D7AE6882117A610255EFA9C4EA3",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.UnitFactory",
+      "exampleId": "Codebelt.Unitify.UnitFactory#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "DC4C70D8A44BDCE2C63BA5CA741261C114552CA8E8CA591B55AAF2233B2FA9EE",
+      "whitespaceSha256": "C45758FDB1C5DAFF1891818B7C38B36F46FD9C294DAD76C3ECD83483F730F563",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.UnitFormatOptions",
+      "exampleId": "Codebelt.Unitify.UnitFormatOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "BF95955BB4FAC73B23F29D73CA416BF4F73B8A1C43E40A30A2B2BCDDE70B7F24",
+      "whitespaceSha256": "30B75266E8701183092BB2098BA87A0E50029B0ACCB322643203AF0DD44F0D75",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.UnitFormatter",
+      "exampleId": "Codebelt.Unitify.UnitFormatter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "28C86D7388D3FA41DC25F06535F4821D5284A5C15FC66D789D2FD19990C26944",
+      "whitespaceSha256": "D6905C593B5D722F8E22A55E150BBB3423831A1A7EB613311C5BE40B12EF6EDF",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Unitify.PrefixUnitExtensions",
+      "exampleId": "Codebelt.Unitify.PrefixUnitExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "461FBD944FAED76CC0E28BB7C539E33A0F623E66DB6B606C47739882327B5DCE",
+      "whitespaceSha256": "461FBD944FAED76CC0E28BB7C539E33A0F623E66DB6B606C47739882327B5DCE",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ]
+      }
+    }
+  ]
+}

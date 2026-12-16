@@ -32,3 +32,7 @@ public class BaseUnitExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="6c50b80e8a2533659a2c744f"><a href="~/run-actions/6c50b80e8a2533659a2c744f/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/6c50b80e8a2533659a2c744f/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

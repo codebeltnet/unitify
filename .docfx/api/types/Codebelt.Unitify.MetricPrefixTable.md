@@ -32,3 +32,7 @@ public class MetricPrefixTableExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="b8d1db79b5d294ae79445749"><a href="~/run-actions/b8d1db79b5d294ae79445749/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/b8d1db79b5d294ae79445749/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

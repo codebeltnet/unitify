@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "16d0263cbf3d86b22dbb874a",
+      "exampleId": "Codebelt.Unitify.PrefixTableExtensions#1",
+      "uid": "Codebelt.Unitify.PrefixTableExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixTableExtensionsExample\n{\n    public static void Main()\n    {\n        // Create a metric prefix table from a large watt value\n        var wattUnit = UnitFactory.CreateWatt(1E21); // Very large value in watts\n        var table = new MetricPrefixTable(wattUnit);\n        \n        // QuettaOrDefault: Scale the unit to the quetta (10^30) prefix, returning null if the value\n        // does not have a valid quetta representation. Use this for extremely large scientific values.\n        Console.WriteLine(\"=== SI Decimal Prefixes (Large Scales) ===\");\n        var quetta = table.QuettaOrDefault();\n        if (quetta != null) Console.WriteLine($\"Quetta: {quetta}\");\n        \n        // ZettaOrDefault: Scale the unit to the zetta (10^21) prefix, returning null if unavailable.\n        // Common for very large data or energy quantities in scientific computing.\n        var zetta = table.ZettaOrDefault();\n        if (zetta != null) Console.WriteLine($\"Zetta: {zetta}\");\n        \n        // YottaOrDefault: Scale the unit to the yotta (10^24) prefix, returning null if not applicable.\n        // Used for astronomical or theoretical quantities exceeding exabytes or exawatts.\n        var yotta = table.YottaOrDefault();\n        if (yotta != null) Console.WriteLine($\"Yotta: {yotta}\");\n        \n        // Common SI decimal prefixes: Scale from very large (mega, giga) to medium scales.\n        // KiloOrDefault, MegaOrDefault, GigaOrDefault, TeraOrDefault, and PetaOrDefault cover\n        // the most frequently used commercial and engineering scales.\n        var kilo = table.KiloOrDefault();\n        if (kilo != null) Console.WriteLine($\"Kilo: {kilo}\");\n        \n        var mega = table.MegaOrDefault();\n        if (mega != null) Console.WriteLine($\"Mega: {mega}\");\n        \n        var giga = table.GigaOrDefault();\n        if (giga != null) Console.WriteLine($\"Giga: {giga}\");\n        \n        var tera = table.TeraOrDefault();\n        if (tera != null) Console.WriteLine($\"Tera: {tera}\");\n        \n        var peta = table.PetaOrDefault();\n        if (peta != null) Console.WriteLine($\"Peta: {peta}\");\n        \n        var exa = table.ExaOrDefault();\n        if (exa != null) Console.WriteLine($\"Exa: {exa}\");\n        \n        // Small SI decimal prefixes: Scale from milli (10^-3) down to quecto (10^-30).\n        // These are essential for medical, laboratory, and precision manufacturing applications.\n        // MilliOrDefault and MicroOrDefault are the most common for everyday engineering.\n        Console.WriteLine(\"\\n=== SI Decimal Prefixes (Small Scales) ===\");\n        var milli = table.MilliOrDefault();\n        if (milli != null) Console.WriteLine($\"Milli: {milli}\");\n        \n        var micro = table.MicroOrDefault();\n        if (micro != null) Console.WriteLine($\"Micro: {micro}\");\n        \n        var nano = table.NanoOrDefault();\n        if (nano != null) Console.WriteLine($\"Nano: {nano}\");\n        \n        var pico = table.PicoOrDefault();\n        if (pico != null) Console.WriteLine($\"Pico: {pico}\");\n        \n        var femto = table.FemtoOrDefault();\n        if (femto != null) Console.WriteLine($\"Femto: {femto}\");\n        \n        var atto = table.AttoOrDefault();\n        if (atto != null) Console.WriteLine($\"Atto: {atto}\");\n        \n        var zepto = table.ZeptoOrDefault();\n        if (zepto != null) Console.WriteLine($\"Zepto: {zepto}\");\n        \n        var yocto = table.YoctoOrDefault();\n        if (yocto != null) Console.WriteLine($\"Yocto: {yocto}\");\n        \n        var ronto = table.RontoOrDefault();\n        if (ronto != null) Console.WriteLine($\"Ronto: {ronto}\");\n        \n        var quecto = table.QuectoOrDefault();\n        if (quecto != null) Console.WriteLine($\"Quecto: {quecto}\");\n        \n        // Binary prefix scales in a data table: Scale from kibi (2^10) through yobi (2^80).\n        // QuebiOrDefault and RobiOrDefault represent the newest binary scales (added in 2022).\n        // Use binary prefixes exclusively for data storage and network bandwidth to avoid\n        // confusion with decimal SI scales; 1 KiB = 1024 bytes, while 1 kB = 1000 bytes.\n        Console.WriteLine(\"\\n=== Binary Prefixes (Data Table) ===\");\n        var byteUnit = UnitFactory.CreateByte(1099511627776); // 1 TiB\n        var dataTable = new DataPrefixTable(byteUnit);\n        \n        // QuebiOrDefault: Scale to the quebi (2^100) prefix for data storage.\n        // Used in theoretical or future-scale data center planning.\n        var quobi = dataTable.QuebiOrDefault();\n        if (quobi != null) Console.WriteLine($\"Quebi: {quobi}\");\n        \n        // RobiOrDefault: Scale to the robi (2^90) prefix, the second-newest binary scale.\n        var robi = dataTable.RobiOrDefault();\n        if (robi != null) Console.WriteLine($\"Robi: {robi}\");\n        \n        // Common binary prefixes: KibiOrDefault (1024 bytes), MebiOrDefault (1 million bytes),\n        // GibiOrDefault (1 billion bytes), and TebiOrDefault (1 trillion bytes) are the most\n        // commonly encountered in modern storage and memory specifications.\n        var kibi = dataTable.KibiOrDefault();\n        if (kibi != null) Console.WriteLine($\"Kibi: {kibi}\");\n        \n        var mebi = dataTable.MebiOrDefault();\n        if (mebi != null) Console.WriteLine($\"Mebi: {mebi}\");\n        \n        var gibi = dataTable.GibiOrDefault();\n        if (gibi != null) Console.WriteLine($\"Gibi: {gibi}\");\n        \n        var tebi = dataTable.TebiOrDefault();\n        if (tebi != null) Console.WriteLine($\"Tebi: {tebi}\");\n        \n        var pebi = dataTable.PebiOrDefault();\n        if (pebi != null) Console.WriteLine($\"Pebi: {pebi}\");\n        \n        var exbi = dataTable.ExbiOrDefault();\n        if (exbi != null) Console.WriteLine($\"Exbi: {exbi}\");\n        \n        var zebi = dataTable.ZebiOrDefault();\n        if (zebi != null) Console.WriteLine($\"Zebi: {zebi}\");\n        \n        var yobi = dataTable.YobiOrDefault();\n        if (yobi != null) Console.WriteLine($\"Yobi: {yobi}\");\n        \n        // Additional decimal prefixes: CentiOrDefault, DeciOrDefault, DecaOrDefault, and HectoOrDefault\n        // cover non-standard but occasionally used scales in specialized fields like chemistry\n        // and older engineering references. RonnaOrDefault and RontoOrDefault are the newest decimal scales.\n        Console.WriteLine(\"\\n=== Additional Decimal Prefixes ===\");\n        var centi = table.CentiOrDefault();\n        if (centi != null) Console.WriteLine($\"Centi: {centi}\");\n        \n        var deci = table.DeciOrDefault();\n        if (deci != null) Console.WriteLine($\"Deci: {deci}\");\n        \n        var deca = table.DecaOrDefault();\n        if (deca != null) Console.WriteLine($\"Deca: {deca}\");\n        \n        var hecto = table.HectoOrDefault();\n        if (hecto != null) Console.WriteLine($\"Hecto: {hecto}\");\n        \n        var ronna = table.RonnaOrDefault();\n        if (ronna != null) Console.WriteLine($\"Ronna: {ronna}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "2a5b380ae7da96b0e32b5f41",
+      "exampleId": "Codebelt.Unitify.PrefixUnitFormatter#1",
+      "uid": "Codebelt.Unitify.PrefixUnitFormatter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixUnitFormatterExample\n{\n    public static void Main()\n    {\n        // Create a formatted prefix unit\n        var kilowatt = new PrefixUnit(Unit.Watt, 5.5, DecimalPrefix.Kilo, options =>\n        {\n            options.NumberFormat = \"F2\"; // 2 decimal places\n        });\n        \n        // Default formatting\n        Console.WriteLine($\"Default: {kilowatt}\");\n        \n        // Create a formatter instance\n        var formatter = new PrefixUnitFormatter();\n        \n        // Format with custom format string\n        var formatted = formatter.Format(\"{0:F1} {1}\", kilowatt, CultureInfo.CurrentCulture);\n        Console.WriteLine($\"Formatted: {formatted}\");\n        \n        // Format with metric prefix table for detailed output\n        var table = new MetricPrefixTable(kilowatt);\n        Console.WriteLine(\"Prefix table:\");\n        Console.WriteLine(table.ToString());\n    }\n}"
+      }
+    },
+    {
+      "id": "2ed6a3320cbb29225ae24e62",
+      "exampleId": "Codebelt.Unitify.DataPrefixTable#1",
+      "uid": "Codebelt.Unitify.DataPrefixTable",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class DataPrefixTableExample\n{\n    public static void Main()\n    {\n        // Create a unit representing 1,048,576 bytes (1 MiB)\n        var byteUnit = UnitFactory.CreateByte(1048576);\n        \n        // Create a data prefix table to see all binary scales\n        var table = new DataPrefixTable(byteUnit);\n        \n        // Display all representations\n        Console.WriteLine(\"Data storage representations:\");\n        Console.WriteLine(table.ToString());\n        \n        // Show aggregate summary\n        Console.WriteLine(\"\\nAggregate:\");\n        Console.WriteLine(table.ToAggregateString());\n    }\n}"
+      }
+    },
+    {
+      "id": "673b8a09ca8a3075e64e5396",
+      "exampleId": "Codebelt.Unitify.DecimalPrefix#1",
+      "uid": "Codebelt.Unitify.DecimalPrefix",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class DecimalPrefixExample\n{\n    public static void Main()\n    {\n        // Get the kilo prefix (10^3)\n        var kilo = DecimalPrefix.Kilo;\n        Console.WriteLine($\"Kilo symbol: {kilo.Symbol}\");\n        Console.WriteLine($\"Kilo multiplier: {kilo.Multiplier}\");\n        \n        // Convert a value to kilo scale\n        var meters = 5000.0;\n        var kilometers = kilo.ToPrefixValue(meters);\n        Console.WriteLine($\"{meters} m = {kilometers} km\");\n        \n        // Create a watt unit with kilo prefix\n        var kilowatt = new PrefixUnit(Unit.Watt, 5, DecimalPrefix.Kilo);\n        Console.WriteLine($\"Power: {kilowatt}\");\n        \n        // Work with micro prefix for small values\n        var micro = DecimalPrefix.Micro;\n        var amperes = 0.000005;\n        var microamperes = micro.ToPrefixValue(amperes);\n        Console.WriteLine($\"{amperes} A = {microamperes} µA\");\n    }\n}"
+      }
+    },
+    {
+      "id": "6c50b80e8a2533659a2c744f",
+      "exampleId": "Codebelt.Unitify.BaseUnit#1",
+      "uid": "Codebelt.Unitify.BaseUnit",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class BaseUnitExample\n{\n    public static void Main()\n    {\n        // Create a meter base unit\n        var meter = new BaseUnit(\"Length\", \"Meter\", \"m\");\n        \n        Console.WriteLine($\"Category: {meter.Category}\");\n        Console.WriteLine($\"Name: {meter.Name}\");\n        Console.WriteLine($\"Symbol: {meter.Symbol}\");\n        \n        // Create a kilogram base unit\n        var kilogram = new BaseUnit(\"Mass\", \"Kilogram\", \"kg\");\n        \n        // Compare base units\n        var sameUnit = new BaseUnit(\"Length\", \"Meter\", \"m\");\n        Console.WriteLine($\"meter == sameUnit: {meter == sameUnit}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "9c88a9346952c9fd3ec28e0d",
+      "exampleId": "Codebelt.Unitify.UnitFormatOptions#1",
+      "uid": "Codebelt.Unitify.UnitFormatOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class UnitFormatOptionsExample\n{\n    public static void Main()\n    {\n        // Create a UnitFormatOptions instance directly\n        var options = new UnitFormatOptions\n        {\n            NumberFormat = \"F2\",\n            Style = NamingStyle.Compound\n        };\n        \n        // Apply the options to a unit via UnitFactory\n        var watt = UnitFactory.CreateWatt(1234.567, setup: opts =>\n        {\n            opts.NumberFormat = options.NumberFormat;\n            opts.Style = options.Style;\n        });\n        \n        Console.WriteLine($\"With custom options: {watt}\");\n        \n        // Create another UnitFormatOptions with different settings\n        var symbolOptions = new UnitFormatOptions\n        {\n            NumberFormat = \"#,##0.##\",\n            Style = NamingStyle.Symbol\n        };\n        \n        // Display the configured options\n        Console.WriteLine($\"Number Format: {symbolOptions.NumberFormat}\");\n        Console.WriteLine($\"Style: {symbolOptions.Style}\");\n        \n        // Apply symbol options to a meter unit\n        var meter = UnitFactory.CreateMeter(1500.0, setup: opts =>\n        {\n            opts.NumberFormat = symbolOptions.NumberFormat;\n            opts.Style = symbolOptions.Style;\n        });\n        \n        Console.WriteLine($\"Meter with symbol options: {meter}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "9fe97b864124ffaea16d4071",
+      "exampleId": "Codebelt.Unitify.PrefixUnitExtensions#1",
+      "uid": "Codebelt.Unitify.PrefixUnitExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixUnitExtensionsExample\n{\n    public static void Main()\n    {\n        // 1,500 watts (base value) presented with the kilo prefix\n        var power = new PrefixUnit(Unit.Watt, 1500, DecimalPrefix.Kilo);\n\n        Console.WriteLine($\"Power: {power}\");                                                            // 1.5 kW\n        Console.WriteLine($\"Value: {power.Value.ToString(CultureInfo.InvariantCulture)}\");               // 1.5\n        Console.WriteLine($\"Base value: {power.ToBaseValue().ToString(CultureInfo.InvariantCulture)}\"); // 1500\n        Console.WriteLine($\"Prefix value: {power.ToPrefixValue().ToString(CultureInfo.InvariantCulture)}\"); // 0.0015\n        Console.WriteLine($\"Base unit: {power.ToBaseUnit()}\");                                           // 1,500 W\n        Console.WriteLine($\"As megawatts: {power.ToMetricPrefixTable().MegaOrDefault()}\");               // 0.0015 MW\n\n        // 1,610,612,736 bytes (base value) presented with the gibi prefix\n        var download = new PrefixUnit(Unit.Byte, 1610612736, BinaryPrefix.Gibi);\n\n        Console.WriteLine($\"Download: {download}\");                                                      // 1.5 GiB\n        Console.WriteLine($\"Best fit: {download.ToPrefixString()}\");                                     // 1.5 GiB\n        Console.WriteLine($\"As mebibytes: {download.ToDataPrefixTable().MebiOrDefault()}\");              // 1,536 MiB\n    }\n}"
+      }
+    },
+    {
+      "id": "b8d1db79b5d294ae79445749",
+      "exampleId": "Codebelt.Unitify.MetricPrefixTable#1",
+      "uid": "Codebelt.Unitify.MetricPrefixTable",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class MetricPrefixTableExample\n{\n    public static void Main()\n    {\n        // Create a unit: 11,745 watts (approximately 11.745 kW)\n        var wattUnit = UnitFactory.CreateWatt(11745);\n        \n        // Create a metric prefix table to see all decimal scales\n        var table = new MetricPrefixTable(wattUnit);\n        \n        // Display all representations from quecto to yotta\n        Console.WriteLine(\"Metric prefix representations:\");\n        Console.WriteLine(table.ToString());\n        \n        // Show aggregate summary\n        Console.WriteLine(\"\\nAggregate:\");\n        Console.WriteLine(table.ToAggregateString());\n    }\n}"
+      }
+    },
+    {
+      "id": "bb2ab804cc375bfbf4746160",
+      "exampleId": "Codebelt.Unitify.PrefixUnit#1",
+      "uid": "Codebelt.Unitify.PrefixUnit",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixUnitExample\n{\n    public static void Main()\n    {\n        // Create a kilometer (meter with kilo prefix)\n        var kilometer = new PrefixUnit(Unit.Meter, 1.0, DecimalPrefix.Kilo);\n        Console.WriteLine($\"Distance: {kilometer}\");\n        \n        // Create from an existing unit\n        var wattUnit = UnitFactory.CreateWatt(500);\n        var kilowatt = new PrefixUnit(wattUnit, DecimalPrefix.Kilo);\n        Console.WriteLine($\"Power: {kilowatt}\");\n        \n        // Create a megahertz\n        var megahertz = new PrefixUnit(Unit.Hertz, 100.0, DecimalPrefix.Mega);\n        Console.WriteLine($\"Frequency: {megahertz}\");\n        \n        // Prefix can be None (no prefix applied)\n        var baseWatt = new PrefixUnit(Unit.Watt, 2500.0);\n        Console.WriteLine($\"No prefix: {baseWatt}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "cef72d0184fc65c81a837c50",
+      "exampleId": "Codebelt.Unitify.UnitFormatter#1",
+      "uid": "Codebelt.Unitify.UnitFormatter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class UnitFormatterExample\n{\n    public static void Main()\n    {\n        // Create units with different values\n        var watt = UnitFactory.CreateWatt(1234.5);\n        var kilowatt = UnitFactory.CreateWatt(1234.5, DecimalPrefix.Kilo);\n        \n        // Display default string representation\n        Console.WriteLine($\"1 Watt: {watt}\");\n        Console.WriteLine($\"1 Kilowatt: {kilowatt}\");\n        \n        // Create a unit with custom formatting options\n        var formattedWatt = UnitFactory.CreateWatt(1234.5, setup: options =>\n        {\n            options.NumberFormat = \"N2\";\n            options.Style = NamingStyle.Compound;\n        });\n        \n        Console.WriteLine($\"With custom formatting: {formattedWatt}\");\n        \n        // Create a formatter instance for custom formatting scenarios\n        var formatter = new UnitFormatter();\n        string customFormat = formatter.Format(\"Power: {0:F1}\", watt, CultureInfo.InvariantCulture);\n        Console.WriteLine(customFormat);\n    }\n}"
+      }
+    },
+    {
+      "id": "d00bb594d5efb2719bd73558",
+      "exampleId": "Codebelt.Unitify.BinaryPrefix#1",
+      "uid": "Codebelt.Unitify.BinaryPrefix",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class BinaryPrefixExample\n{\n    public static void Main()\n    {\n        // Get the kibi prefix (2^10)\n        var kibi = BinaryPrefix.Kibi;\n        Console.WriteLine($\"Kibi symbol: {kibi.Symbol}\");\n        Console.WriteLine($\"Kibi multiplier: {kibi.Multiplier}\");\n        \n        // Work with data prefix values\n        var bytes = 1024.0;\n        var kibibytes = kibi.ToPrefixValue(bytes); // Convert to kibi scale\n        Console.WriteLine($\"{bytes} bytes = {kibibytes} KiB\");\n        \n        // Create a base unit value with binary prefix\n        var dataUnit = new PrefixUnit(Unit.Byte, 1048576, BinaryPrefix.Mebi); // 1 MiB\n        Console.WriteLine($\"Data unit: {dataUnit}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "d0fd1cbdd09b581ae43efa40",
+      "exampleId": "Codebelt.Unitify.UnitFactory#1",
+      "uid": "Codebelt.Unitify.UnitFactory",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class UnitFactoryExample\n{\n    public static void Main()\n    {\n        // Create a meter unit\n        var meter = UnitFactory.CreateMeter(100);\n        Console.WriteLine($\"Distance: {meter}\");\n        \n        // Create a watt unit\n        var watt = UnitFactory.CreateWatt(1500);\n        Console.WriteLine($\"Power: {watt}\");\n        \n        // Create a byte unit for data storage\n        var byte_unit = UnitFactory.CreateByte(1024);\n        Console.WriteLine($\"Data: {byte_unit}\");\n        \n        // Create a second unit for time\n        var second = UnitFactory.CreateSecond(3600);\n        Console.WriteLine($\"Time: {second}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "d56c360c4898417f272c514f",
+      "exampleId": "Codebelt.Unitify.PrefixExtensions#1",
+      "uid": "Codebelt.Unitify.PrefixExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixExtensionsExample\n{\n    public static void Main()\n    {\n        // Create instances of DecimalPrefix and BinaryPrefix\n        var kilo = DecimalPrefix.Kilo;\n        var kibi = BinaryPrefix.Kibi;\n        \n        // Use the ToPrefixUnit extension method to create scaled units\n        // Create a kilo-meter by combining the Kilo prefix with a meter unit\n        var meterUnit = new UnitTestWrapper(); // Implement IUnit\n        var kilometer = kilo.ToPrefixUnit(meterUnit);\n        Console.WriteLine($\"Kilometer: {kilometer}\");\n        \n        // Create a kibi-byte using the Kibi prefix\n        var byteUnit = new UnitTestWrapper(); // Implement IUnit\n        var kibibyte = kibi.ToPrefixUnit(byteUnit);\n        Console.WriteLine($\"Kibibyte: {kibibyte}\");\n        \n        // Use ToBaseUnit extension method to create a unit with prefix applied to a base unit\n        var wattUnit = kilo.ToBaseUnit(Unit.Watt, 5.0);\n        Console.WriteLine($\"Kilowatt (5 kW): {wattUnit}\");\n        \n        // Use ToPrefixValue to convert a raw value to prefix scale\n        var rawValue = 5000.0;\n        var prefixedValue = kilo.ToPrefixValue(rawValue);\n        Console.WriteLine($\"{rawValue} base units = {prefixedValue} kilo units\");\n    }\n}\n\n// Simple test implementation of IUnit\npublic class UnitTestWrapper : IUnit\n{\n    public string Category => \"Data\";\n    public string Name => \"byte\";\n    public string Symbol => \"B\";\n    public double Value => 1.0;\n    public UnitFormatOptions FormatOptions => new();\n}"
+      }
+    },
+    {
+      "id": "e01328fb6054464c0c1797bd",
+      "exampleId": "Codebelt.Unitify.NamingStyle#1",
+      "uid": "Codebelt.Unitify.NamingStyle",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class NamingStyleExample\n{\n    public static void Main()\n    {\n        // Create a kilometer with Default naming\n        var kilometer = new PrefixUnit(Unit.Meter, 1.0, DecimalPrefix.Kilo);\n        Console.WriteLine($\"Default: {kilometer}\");\n        \n        // Use Compound naming style to show compound names\n        var compoundKilometer = new PrefixUnit(Unit.Meter, 5.0, DecimalPrefix.Kilo, o => \n        {\n            o.Style = NamingStyle.Compound;\n        });\n        Console.WriteLine($\"Compound: {compoundKilometer}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "f18ec29d2035d783412b3466",
+      "exampleId": "Codebelt.Unitify.PrefixStyle#1",
+      "uid": "Codebelt.Unitify.PrefixStyle",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixStyleExample\n{\n    public static void Main()\n    {\n        // Create a data unit table\n        var byteUnit = UnitFactory.CreateByte(1048576); // 1,048,576 bytes\n        var dataTable = new DataPrefixTable(byteUnit);\n        \n        // Display with binary style formatting (1024-based prefixes)\n        Console.WriteLine(\"Binary prefix style (powers of 1024):\");\n        Console.WriteLine(dataTable.ToString(PrefixStyle.Binary));\n        \n        Console.WriteLine(\"\\nDecimal prefix style (powers of 10):\");\n        Console.WriteLine(dataTable.ToString(PrefixStyle.Decimal));\n    }\n}"
+      }
+    }
+  ]
+}

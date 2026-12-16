@@ -29,3 +29,7 @@ public class PrefixStyleExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="f18ec29d2035d783412b3466"><a href="~/run-actions/f18ec29d2035d783412b3466/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/f18ec29d2035d783412b3466/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

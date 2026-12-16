@@ -38,3 +38,7 @@ public class DecimalPrefixExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="673b8a09ca8a3075e64e5396"><a href="~/run-actions/673b8a09ca8a3075e64e5396/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/673b8a09ca8a3075e64e5396/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

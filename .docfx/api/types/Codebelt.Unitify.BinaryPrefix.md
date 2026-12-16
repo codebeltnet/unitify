@@ -32,3 +32,7 @@ public class BinaryPrefixExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="d00bb594d5efb2719bd73558"><a href="~/run-actions/d00bb594d5efb2719bd73558/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/d00bb594d5efb2719bd73558/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
