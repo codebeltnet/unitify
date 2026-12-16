@@ -30,6 +30,7 @@ This is a service update that focuses on package dependencies. It also repairs a
 
 ### Fixed
 
+- `PrefixUnitExtensions.ToPrefixValue` applied the prefix a second time (for example, 1.5 kW returned 0.0015); it now returns the value expressed in the prefix of the unit (1.5),
 - The `PrefixUnitExtensions` API example threw an `ArgumentException` when calling `ToDataPrefixTable()` on a non-data unit and misdescribed the values it printed.
 
 ## [11.0.0] - 2026-11-12
