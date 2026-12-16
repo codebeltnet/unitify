@@ -128,27 +128,6 @@
       }
     },
     {
-      "id": "9fe97b864124ffaea16d4071",
-      "exampleId": "Codebelt.Unitify.PrefixUnitExtensions#1",
-      "uid": "Codebelt.Unitify.PrefixUnitExtensions",
-      "fenceOrdinal": 1,
-      "strategy": "standalone",
-      "transports": [
-        "native",
-        "docker"
-      ],
-      "image": "codebeltnet/csrun:10",
-      "manifest": {
-        "schemaVersion": 1,
-        "mode": "console",
-        "framework": "net10.0",
-        "dependsOn": [
-          "Codebelt.Unitify@11.0.0"
-        ],
-        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixUnitExtensionsExample\n{\n    public static void Main()\n    {\n        // 1,500 watts (base value) presented with the kilo prefix\n        var power = new PrefixUnit(Unit.Watt, 1500, DecimalPrefix.Kilo);\n\n        Console.WriteLine($\"Power: {power}\");                                                            // 1.5 kW\n        Console.WriteLine($\"Value: {power.Value.ToString(CultureInfo.InvariantCulture)}\");               // 1.5\n        Console.WriteLine($\"Base value: {power.ToBaseValue().ToString(CultureInfo.InvariantCulture)}\"); // 1500\n        Console.WriteLine($\"Prefix value: {power.ToPrefixValue().ToString(CultureInfo.InvariantCulture)}\"); // 0.0015\n        Console.WriteLine($\"Base unit: {power.ToBaseUnit()}\");                                           // 1,500 W\n        Console.WriteLine($\"As megawatts: {power.ToMetricPrefixTable().MegaOrDefault()}\");               // 0.0015 MW\n\n        // 1,610,612,736 bytes (base value) presented with the gibi prefix\n        var download = new PrefixUnit(Unit.Byte, 1610612736, BinaryPrefix.Gibi);\n\n        Console.WriteLine($\"Download: {download}\");                                                      // 1.5 GiB\n        Console.WriteLine($\"Best fit: {download.ToPrefixString()}\");                                     // 1.5 GiB\n        Console.WriteLine($\"As mebibytes: {download.ToDataPrefixTable().MebiOrDefault()}\");              // 1,536 MiB\n    }\n}"
-      }
-    },
-    {
       "id": "b8d1db79b5d294ae79445749",
       "exampleId": "Codebelt.Unitify.MetricPrefixTable#1",
       "uid": "Codebelt.Unitify.MetricPrefixTable",
@@ -272,6 +251,27 @@
           "Codebelt.Unitify@11.0.0"
         ],
         "source": "using System;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixExtensionsExample\n{\n    public static void Main()\n    {\n        // Create instances of DecimalPrefix and BinaryPrefix\n        var kilo = DecimalPrefix.Kilo;\n        var kibi = BinaryPrefix.Kibi;\n        \n        // Use the ToPrefixUnit extension method to create scaled units\n        // Create a kilo-meter by combining the Kilo prefix with a meter unit\n        var meterUnit = new UnitTestWrapper(); // Implement IUnit\n        var kilometer = kilo.ToPrefixUnit(meterUnit);\n        Console.WriteLine($\"Kilometer: {kilometer}\");\n        \n        // Create a kibi-byte using the Kibi prefix\n        var byteUnit = new UnitTestWrapper(); // Implement IUnit\n        var kibibyte = kibi.ToPrefixUnit(byteUnit);\n        Console.WriteLine($\"Kibibyte: {kibibyte}\");\n        \n        // Use ToBaseUnit extension method to create a unit with prefix applied to a base unit\n        var wattUnit = kilo.ToBaseUnit(Unit.Watt, 5.0);\n        Console.WriteLine($\"Kilowatt (5 kW): {wattUnit}\");\n        \n        // Use ToPrefixValue to convert a raw value to prefix scale\n        var rawValue = 5000.0;\n        var prefixedValue = kilo.ToPrefixValue(rawValue);\n        Console.WriteLine($\"{rawValue} base units = {prefixedValue} kilo units\");\n    }\n}\n\n// Simple test implementation of IUnit\npublic class UnitTestWrapper : IUnit\n{\n    public string Category => \"Data\";\n    public string Name => \"byte\";\n    public string Symbol => \"B\";\n    public double Value => 1.0;\n    public UnitFormatOptions FormatOptions => new();\n}"
+      }
+    },
+    {
+      "id": "d787ef09ce494ef804098da8",
+      "exampleId": "Codebelt.Unitify.PrefixUnitExtensions#1",
+      "uid": "Codebelt.Unitify.PrefixUnitExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Unitify@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Unitify;\n\nnamespace Unitify.Samples;\n\npublic class PrefixUnitExtensionsExample\n{\n    public static void Main()\n    {\n        // 1,500 watts (base value) presented with the kilo prefix\n        var power = new PrefixUnit(Unit.Watt, 1500, DecimalPrefix.Kilo);\n\n        Console.WriteLine($\"Power: {power}\");                                                            // 1.5 kW\n        Console.WriteLine($\"Base value: {power.ToBaseValue().ToString(CultureInfo.InvariantCulture)}\"); // 1500\n        Console.WriteLine($\"Prefix value: {power.ToPrefixValue().ToString(CultureInfo.InvariantCulture)}\"); // 1.5\n        Console.WriteLine($\"Base unit: {power.ToBaseUnit()}\");                                           // 1,500 W\n        Console.WriteLine($\"As megawatts: {power.ToMetricPrefixTable().MegaOrDefault()}\");               // 0.0015 MW\n\n        // 1,610,612,736 bytes (base value) presented with the gibi prefix\n        var download = new PrefixUnit(Unit.Byte, 1610612736, BinaryPrefix.Gibi);\n\n        Console.WriteLine($\"Download: {download}\");                                                      // 1.5 GiB\n        Console.WriteLine($\"Best fit: {download.ToPrefixString()}\");                                     // 1.5 GiB\n        Console.WriteLine($\"As mebibytes: {download.ToDataPrefixTable().MebiOrDefault()}\");              // 1,536 MiB\n    }\n}"
       }
     },
     {
