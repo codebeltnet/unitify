@@ -7,6 +7,33 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 9.0.0 was migrated from previous versions of [Cuemon.Core](https://github.com/gimlichael/Cuemon/commit/83e0c7af2cdaa07351e878fa7276558838f2e7e6).
 
+## [11.0.1] - 2026-12-16
+
+This is a patch release that corrects the return value of `PrefixUnitExtensions.ToPrefixValue` and repairs a DocFX API example, adds runnable run actions and shared verification, release, and assurance workflows, migrates the documentation image build to the shared framework-view builder, removes the legacy CI pipeline and Dockerfile-based DocFX build, and upgrades package dependencies.
+
+### Added
+
+- Runnable `csrun` run actions for all API examples through `.docfx/BuildRunActions.ps1`, `.docfx/TestRunActions.ps1`, `.docfx/run-actions.manifest.json`, `.docfx/run-actions.settings.json`, and the `.docfx/templates/modern/public` template layer,
+- Local DocFX framework-view image and browser regression checks in `.docfx/TestDocfxImage.ps1`,
+- Shared GitHub Actions workflows for verification (`verify.yml`), pull requests (`pr.yml`), prereleases (`prerelease.yml`), releases (`release.yml`), deployment (`deploy.yml`), and post-release assurance (`assurance.yml`), plus DocFX completion helper scripts in `.github/scripts`.
+
+### Changed
+
+- Migrated `.docfx/BuildDocfxImage.ps1` and `.docfx/docfx.json` to the shared multi-TFM framework-view `codebeltnet/docfx:2` builder and ignored generated `/.docfx/run-actions/` output,
+- Updated `Cuemon.Core` from 11.0.0 to 11.0.1, and centrally managed test and analyzer dependencies: `Codebelt.Extensions.Xunit.App` from 13.0.0 to 13.0.1, `Microsoft.NET.Test.Sdk` from 18.12.0 to 18.13.0, `xunit.v3` and `xunit.v3.runner.console` from 4.0.3 to 4.0.4, `xunit.runner.visualstudio` from 4.0.1 to 4.0.2, and `SonarAnalyzer.CSharp` from 10.36.0.15337 to 10.38.0.16364,
+- Updated `service-update.yml`, `trigger-downstream.yml`, and `scorecard.yml` to the shared versions with `ubuntu-26.04` runners, `kebab-case` dispatch inputs with legacy key fallback, and pre-dispatch assurance checks,
+- Updated `.github/CONTRIBUTING.md`, `AGENTS.md`, and `README.md` for the split workflows, the framework-view DocFX build, and the `pr.yml` status badge.
+
+### Removed
+
+- The legacy `.github/workflows/ci-pipeline.yml` workflow,
+- `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf`, which the shared framework-view builder replaces.
+
+### Fixed
+
+- `PrefixUnitExtensions.ToPrefixValue` applied the prefix a second time (for example, 1.5 kW returned 0.0015); it now returns the value expressed in the prefix of the unit (1.5),
+- The `PrefixUnitExtensions` API example called `ToDataPrefixTable()` on a watt unit, which throws an `ArgumentException` because data prefix tables accept only data units; it now demonstrates `ToDataPrefixTable()` on a byte unit with the gibi prefix.
+
 ## [11.0.0] - 2026-11-12
 
 This is a major release that adds .NET 11 support and removes .NET 9 support while retaining .NET 10. It also updates dependencies, test infrastructure, release automation, and documentation hosting.
@@ -278,6 +305,7 @@ This is a service update that primarily focuses on package dependencies and mino
 - ByteUnit class in the Codebelt.Unitify namespace to have 0 duplicated blocks of lines of code
 - UnitPrefixFormatter class in the Codebelt.Unitify namespace to be compliant with https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1822
 
+[11.0.1]: https://github.com/codebeltnet/unitify/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/codebeltnet/unitify/compare/v10.0.13...v11.0.0
 [10.0.13]: https://github.com/codebeltnet/unitify/compare/v10.0.12...v10.0.13
 [10.0.12]: https://github.com/codebeltnet/unitify/compare/v10.0.11...v10.0.12

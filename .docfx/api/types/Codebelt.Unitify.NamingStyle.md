@@ -29,3 +29,7 @@ public class NamingStyleExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="e01328fb6054464c0c1797bd"><a href="~/run-actions/e01328fb6054464c0c1797bd/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/e01328fb6054464c0c1797bd/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

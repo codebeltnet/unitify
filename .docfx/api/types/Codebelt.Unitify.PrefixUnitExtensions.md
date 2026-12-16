@@ -4,10 +4,11 @@ uid: Codebelt.Unitify.PrefixUnitExtensions
 
 ## Examples
 
-Convert and transform prefix units to other prefix scales and formats. This example demonstrates extension methods like `ToBaseUnit()`, `ToBaseValue()`, `ToPrefixValue()`, `ToMetricPrefixTable()`, `ToDataPrefixTable()`, and `ToPrefixString()`, showing how to extract different representations and scale conversions from a prefix unit:
+Convert a prefixed unit to its base value, its base unit, or another prefix scale. A `PrefixUnit` is created from a base value (here 1,500 W and 1,610,612,736 bytes) and presented with the chosen prefix, so `Value` holds the prefixed amount. `ToPrefixValue()` returns that prefixed amount and `ToBaseValue()` recovers the base value. `ToMetricPrefixTable()` applies to every unit, while `ToDataPrefixTable()` applies only to the data units bit, byte and bit per second.
 
 ```csharp
 using System;
+using System.Globalization;
 using Codebelt.Unitify;
 
 namespace Unitify.Samples;
@@ -16,37 +17,25 @@ public class PrefixUnitExtensionsExample
 {
     public static void Main()
     {
-        // Create a kilowatt
-        var kilowatt = new PrefixUnit(Unit.Watt, 5.0, DecimalPrefix.Kilo);
-        Console.WriteLine($"Original: {kilowatt}");
-        
-        // Convert to base unit using extension method
-        var wattUnit = kilowatt.ToBaseUnit();
-        Console.WriteLine($"Base unit: {wattUnit}");
-        
-        // Get the base value in watts
-        var baseValue = kilowatt.ToBaseValue();
-        Console.WriteLine($"Base value: {baseValue} W");
-        
-        // Get the prefix value (the numeric part with the prefix applied)
-        var prefixValue = kilowatt.ToPrefixValue();
-        Console.WriteLine($"Prefix value: {prefixValue}");
-        
-        // Convert to a metric prefix table and look up different scales
-        var metricTable = kilowatt.ToMetricPrefixTable();
-        var megawatt = metricTable?.MegaOrDefault();
-        if (megawatt != null)
-        {
-            Console.WriteLine($"Mega scale: {megawatt}");
-        }
-        
-        // Convert to a data prefix table for binary scales
-        var dataTable = kilowatt.ToDataPrefixTable();
-        Console.WriteLine($"Data table available: {dataTable != null}");
-        
-        // Get a formatted prefix string
-        var prefixString = kilowatt.ToPrefixString();
-        Console.WriteLine($"Prefix string: {prefixString}");
+        // 1,500 watts (base value) presented with the kilo prefix
+        var power = new PrefixUnit(Unit.Watt, 1500, DecimalPrefix.Kilo);
+
+        Console.WriteLine($"Power: {power}");                                                            // 1.5 kW
+        Console.WriteLine($"Base value: {power.ToBaseValue().ToString(CultureInfo.InvariantCulture)}"); // 1500
+        Console.WriteLine($"Prefix value: {power.ToPrefixValue().ToString(CultureInfo.InvariantCulture)}"); // 1.5
+        Console.WriteLine($"Base unit: {power.ToBaseUnit()}");                                           // 1,500 W
+        Console.WriteLine($"As megawatts: {power.ToMetricPrefixTable().MegaOrDefault()}");               // 0.0015 MW
+
+        // 1,610,612,736 bytes (base value) presented with the gibi prefix
+        var download = new PrefixUnit(Unit.Byte, 1610612736, BinaryPrefix.Gibi);
+
+        Console.WriteLine($"Download: {download}");                                                      // 1.5 GiB
+        Console.WriteLine($"Best fit: {download.ToPrefixString()}");                                     // 1.5 GiB
+        Console.WriteLine($"As mebibytes: {download.ToDataPrefixTable().MebiOrDefault()}");              // 1,536 MiB
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="d787ef09ce494ef804098da8"><a href="~/run-actions/d787ef09ce494ef804098da8/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/d787ef09ce494ef804098da8/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

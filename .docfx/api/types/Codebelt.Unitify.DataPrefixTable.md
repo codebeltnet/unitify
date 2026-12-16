@@ -32,3 +32,7 @@ public class DataPrefixTableExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="2ed6a3320cbb29225ae24e62"><a href="~/run-actions/2ed6a3320cbb29225ae24e62/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/2ed6a3320cbb29225ae24e62/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

@@ -33,14 +33,18 @@ public class PrefixUnitExtensionsTest : Test
     }
 
     [Fact]
-    public void ToPrefixValue_ShouldConvertToPrefixValue()
+    public void ToPrefixValue_ShouldReturnValueExpressedInPrefix()
     {
-        var prefix = new TestPrefix { Multiplier = 1000 };
-        var unit = new TestPrefixUnit { Value = 1, Prefix = prefix };
+        var unit = new PrefixUnit(Unit.Watt, 1500, DecimalPrefix.Kilo);
 
-        var result = unit.ToPrefixValue();
+        Assert.Equal(1.5, unit.ToPrefixValue());
+        Assert.Equal(1500, unit.ToBaseValue());
+    }
 
-        Assert.Equal(1000, result);
+    [Fact]
+    public void ToPrefixValue_ShouldThrowArgumentNullException_WhenUnitIsNull()
+    {
+        Assert.Throws<ArgumentNullException>(() => ((IPrefixUnit)null).ToPrefixValue());
     }
 
     [Fact]

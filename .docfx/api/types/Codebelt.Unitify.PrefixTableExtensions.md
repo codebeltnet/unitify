@@ -156,3 +156,7 @@ public class PrefixTableExtensionsExample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="16d0263cbf3d86b22dbb874a"><a href="~/run-actions/16d0263cbf3d86b22dbb874a/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/16d0263cbf3d86b22dbb874a/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

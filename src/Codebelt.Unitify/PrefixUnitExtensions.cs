@@ -9,14 +9,18 @@ namespace Codebelt.Unitify;
 public static class PrefixUnitExtensions
 {
     /// <summary>
-    /// Converts the value of a <paramref name="unit"/> to its prefix equivalent.
+    /// Gets the value of a <paramref name="unit"/> expressed in its prefix.
     /// </summary>
     /// <param name="unit">The <see cref="IPrefixUnit"/> to extend.</param>
     /// <returns>A <see cref="double"/> that represents a unit prefix value.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="unit"/> cannot be null.
+    /// </exception>
+    /// <remarks><see cref="IUnit.Value"/> of an <see cref="IPrefixUnit"/> is already expressed in its <see cref="IPrefixUnit.Prefix"/>; use <see cref="ToBaseValue"/> to get the base value.</remarks>
     public static double ToPrefixValue(this IPrefixUnit unit)
     {
         Validator.ThrowIfNull(unit);
-        return unit.Prefix.ToPrefixValue(unit.Value);
+        return unit.Value;
     }
 
     /// <summary>
